@@ -9,6 +9,7 @@ import Galeria, { type Foto } from '@/components/tienda/Galeria';
 import CajaCompra from '@/components/tienda/CajaCompra';
 import Carrito from '@/components/tienda/Carrito';
 import BarraSticky from '@/components/tienda/BarraSticky';
+import ResenasWhatsApp from '@/components/tienda/ResenasWhatsApp';
 import { RastreoVista } from '@/components/tienda/Rastreo';
 import { Acordeon, Cierre, Comparacion, SelloEstudio, CuentaParedes, DespuesDeInstalar, Envio, Pie, Preguntas, ReglaDeOro, SeisPuntos, Testimonios } from '@/components/tienda/Secciones';
 
@@ -43,6 +44,8 @@ export default function LaminasPage() {
         <section id="comprar" className="container-custom scroll-mt-20 pb-12 pt-4 lg:grid lg:grid-cols-2 lg:gap-12 lg:pt-8">
           <div className="lg:sticky lg:top-24 lg:self-start">
             <Galeria fotos={FOTOS} />
+            {/* Reseñas arriba del PDF: debajo quedaban tapadas por el botón fijo en celular. */}
+            <ResenasWhatsApp />
             {/* Como "View Nutrition Label" de Grüns: el documento del producto, a un toque, bajo las fotos. */}
             <a
               href={GUIA_PDF}
