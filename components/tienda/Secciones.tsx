@@ -347,7 +347,7 @@ export function Comparacion() {
                 <span className="sr-only">Característica</span>
               </th>
               <th className="rounded-t-xl bg-brand-green px-1 py-3 font-heading font-bold text-white">Láminas</th>
-              <th className="px-1 py-3 font-heading font-bold text-brand-black">Veneno</th>
+              <th className="px-1 py-3 font-heading font-bold text-brand-black">Veneno regado</th>
               <th className="px-1 py-3 font-heading font-bold text-brand-black">Trampa de golpe</th>
             </tr>
           </thead>
