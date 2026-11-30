@@ -1,8 +1,8 @@
 import Image from 'next/image';
-import { ArrowRight, Check, Eye, GraduationCap, Minus, RotateCcw, ShieldCheck, X } from 'lucide-react';
+import { Check, Eye, GraduationCap, Hand, Minus, RotateCcw, ShieldCheck, X } from 'lucide-react';
 import { BUSINESS } from '@/lib/constants';
 import { ENTREGA_AM, ENVIO_FUERA, ETIQUETA_PAQUETE, GARANTIA, MUNICIPIOS_AM, PAQUETES, RECLAMO, money } from '@/lib/laminas';
-import { COMPARACION, ESTUDIO, FUENTES_COMPARACION, NO_ATRAPO, PREGUNTAS, PRIMEROS_DIAS, PUNTOS, TESTIMONIOS, whatsappLaminas } from '@/lib/laminas-contenido';
+import { COMPARACION, CUANDO_CAIGA, ESTUDIO, FUENTES_COMPARACION, NO_ATRAPO, PREGUNTAS, PRIMEROS_DIAS, PUNTOS, TESTIMONIOS, TRES_PASOS, whatsappLaminas } from '@/lib/laminas-contenido';
 import ElegirPaquete from './ElegirPaquete';
 import { Logo, fondoPatron } from './Marca';
 import Video, { type VideoSlot } from './Video';
@@ -34,24 +34,54 @@ const num = (n: number) => n.toLocaleString('es-CO');
 export function SelloEstudio() {
   const veces = Math.round(ESTUDIO.segundos.esquina / ESTUDIO.segundos.centro);
   return (
-    <a
-      href={ESTUDIO.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="mt-3 flex items-center gap-3.5 rounded-xl border border-brand-black/10 bg-white px-4 py-3 shadow-soft"
-    >
+    <div className="mt-3 flex items-center gap-3.5 rounded-xl border border-brand-black/10 bg-white px-4 py-3 shadow-soft">
       <GraduationCap size={30} className="flex-none text-brand-green" aria-hidden />
-      <span className="min-w-0 flex-1 border-l border-brand-black/10 pl-3.5">
-        <span className="flex flex-wrap items-center gap-1.5 text-body-sm text-brand-black/80">
-          Estudio de la {ESTUDIO.institucion}
-          <span className="rounded bg-brand-mint px-1.5 py-0.5 text-[12px] font-semibold text-brand-green">{ESTUDIO.anio}</span>
-        </span>
-        <span className="mt-0.5 flex items-center gap-1 text-body-sm font-semibold text-brand-black">
-          Las ratas pasan {veces} veces más tiempo en las esquinas que en el centro
-          <ArrowRight size={16} className="flex-none" aria-hidden />
-        </span>
-      </span>
-    </a>
+      <p className="min-w-0 flex-1 border-l border-brand-black/10 pl-3.5 text-body-sm text-brand-black/80">
+        Un estudio publicado en {ESTUDIO.anio} lo midió:{' '}
+        <strong className="font-semibold text-brand-black">las ratas pasan {veces} veces más tiempo en las esquinas que en el centro.</strong>
+      </p>
+    </div>
+  );
+}
+
+/** Bloque 2: tres pasos cortos antes de la regla de oro. */
+export function TresPasos() {
+  return (
+    <section className="bg-white py-12">
+      <div className="container-custom max-w-3xl">
+        <div className="text-center">
+          <p className={kicker}>Cómo se usa</p>
+          <h2 className={`${h2} text-brand-green`}>Tres pasos</h2>
+        </div>
+        <ol className="mt-6 space-y-3">
+          {TRES_PASOS.map((t, i) => (
+            <li key={t} className="flex items-center gap-3 rounded-2xl bg-brand-mint px-4 py-3.5">
+              <span className="flex h-9 w-9 flex-none items-center justify-center rounded-full bg-brand-green font-heading text-body font-bold text-white">{i + 1}</span>
+              <p className="text-body leading-snug text-brand-black">{t}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
+/** Bloque 3: qué hacer cuando cae algo (objeción del asco). */
+export function CuandoCaiga() {
+  return (
+    <section className="bg-brand-mint py-12">
+      <div className="container-custom max-w-3xl">
+        <div className="flex gap-4 rounded-2xl bg-white p-5 shadow-soft">
+          <Hand size={34} className="flex-none text-brand-green" aria-hidden />
+          <div>
+            <p className={kicker}>Cuando caiga algo</p>
+            <p className="mt-1.5 font-heading text-body-lg font-bold leading-snug text-brand-black">{CUANDO_CAIGA}</p>
+            <p className="mt-1.5 text-body-sm text-brand-black/75">Bótela con la basura. Nunca la queme ni la reutilice.</p>
+            <p className="mt-1.5 text-[12px] text-brand-black/60">El kit de guantes y bolsa va con los paquetes de 12 y 24.</p>
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
 
@@ -65,7 +95,7 @@ export function ReglaDeOro() {
           Los roedores caminan pegados a la pared, como quien camina a oscuras tocando el muro. Por la mitad de un pasillo casi nunca pasan.
         </p>
         <p className="mx-auto mt-3 max-w-xl text-body-sm leading-snug text-white/80">
-          Un estudio de la {ESTUDIO.institucion} lo midió: las ratas pasaron {num(ESTUDIO.segundos.esquina)} segundos en las esquinas,{' '}
+          Un estudio publicado en {ESTUDIO.anio} lo midió: las ratas pasaron {num(ESTUDIO.segundos.esquina)} segundos en las esquinas,{' '}
           {num(ESTUDIO.segundos.pared)} junto a una pared y {num(ESTUDIO.segundos.centro)} en el centro.
         </p>
         <div className="mt-7 overflow-hidden rounded-2xl bg-brand-mint p-2">
@@ -343,10 +373,7 @@ export function Comparacion() {
         <ol className="mt-4 space-y-1 text-[12px] text-brand-black/70">
           {FUENTES_COMPARACION.map((f) => (
             <li key={f.n}>
-              {f.n}.{' '}
-              <a href={f.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
-                {f.texto}
-              </a>
+              {f.n}. {f.texto}
             </li>
           ))}
         </ol>

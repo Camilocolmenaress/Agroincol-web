@@ -73,3 +73,16 @@ export function registrarEnEmbudo(evento: NombreEvento, datos: DatosEmbudo): voi
     // La medición nunca puede romper la página.
   }
 }
+
+/** Eventos sueltos que no son del embudo de Meta (p. ej. la pregunta de /tienda/gracias). */
+export function capturarEvento(evento: string, propiedades: Record<string, unknown> = {}): void {
+  if (!cliente) {
+    if (pendientes.length < 20) pendientes.push([evento, propiedades]);
+    return;
+  }
+  try {
+    cliente.capture(evento, propiedades);
+  } catch {
+    // La medición nunca puede romper la página.
+  }
+}

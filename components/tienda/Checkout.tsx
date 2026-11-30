@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { AlertCircle, BookOpen, Check, ChevronDown, Loader2, Lock, Receipt, ShieldCheck, Truck } from 'lucide-react';
 import type { MetodoPago } from '@/lib/ecogel';
 import { DEPARTAMENTOS, TIPOS_DOCUMENTO } from '@/lib/ecogel-pedido';
-import { CLAVE_BORRADOR, ENTREGA_AM, GARANTIA, MUNICIPIOS_AM, NOMBRE, cotizar, datosMetaLaminas, money, zonaDe, type Zona } from '@/lib/laminas';
+import { CLAVE_BORRADOR, ENTREGA_AM, GARANTIA, MUNICIPIOS_AM, NOMBRE, cotizar, datosMetaLaminas, incluyeKit, money, zonaDe, type Zona } from '@/lib/laminas';
 import { validarPedidoLaminas } from '@/lib/laminas-pedido';
 import { PRIMEROS_DIAS, whatsappLaminas } from '@/lib/laminas-contenido';
 import { nuevoEventId } from '@/lib/meta/eventos';
@@ -289,7 +289,7 @@ export default function Checkout() {
         <a href="/tienda/laminas-de-captura" className="inline-block">
           <Logo blanco prioridad className="mx-auto h-[60px] w-auto" />
         </a>
-        <p className="mx-auto mt-2 w-fit rounded-md bg-brand-mint px-2.5 py-0.5 font-heading text-body-sm font-bold text-brand-green">Láminas de Captura · con guía de ubicación</p>
+        <p className="mx-auto mt-2 w-fit rounded-md bg-brand-mint px-2.5 py-0.5 font-heading text-body-sm font-bold text-brand-green">{incluyeKit(cantidad) ? 'Láminas de Captura · con guía y kit de guantes y bolsa' : 'Láminas de Captura · con guía de ubicación'}</p>
         <p className="mt-1.5 flex items-center justify-center gap-3 text-[13px] text-white/85">
           <span className="flex items-center gap-1"><Check size={14} aria-hidden /> Factura electrónica</span>
           <span className="flex items-center gap-1"><Check size={14} aria-hidden /> Garantía</span>

@@ -3,9 +3,10 @@ import { redirect } from 'next/navigation';
 import { CheckCircle2, Clock, Download, MessageCircle, RotateCcw, ShieldCheck, XCircle } from 'lucide-react';
 import DatosTransferencia, { type MetodoManual } from '@/components/ecogel/gracias/DatosTransferencia';
 import { RastreoCompra } from '@/components/tienda/Rastreo';
+import PreguntaMotivo from '@/components/tienda/PreguntaMotivo';
 import { Logo, fondoPatron } from '@/components/tienda/Marca';
 import { Pie } from '@/components/tienda/Secciones';
-import { ENTREGA_AM, GARANTIA, GUIA_PDF, MAXIMO, MINIMO, NOMBRE, RECLAMO, URL_PRODUCTO, cotizar, money, urlCheckout, type Zona } from '@/lib/laminas';
+import { ENTREGA_AM, GARANTIA, GUIA_PDF, MAXIMO, MINIMO, NOMBRE, RECLAMO, URL_PRODUCTO, cotizar, incluyeKit, money, urlCheckout, type Zona } from '@/lib/laminas';
 import { whatsappLaminas } from '@/lib/laminas-contenido';
 
 export const metadata: Metadata = { title: 'Pedido recibido | Láminas de Captura AGROINCOL', robots: { index: false, follow: false } };
@@ -87,12 +88,15 @@ export default function GraciasLaminasPage({ searchParams }: { searchParams: { p
               />
             )}
 
+            <PreguntaMotivo pedidoId={pedido} />
+
             {c && (
               <section className="container-custom max-w-xl">
                 <div className="rounded-2xl bg-white p-5 shadow-soft ring-1 ring-brand-green/10">
                   <h2 className="font-heading text-h3 font-bold text-brand-green">Su pedido</h2>
                   <dl className="mt-3 space-y-1.5 text-body-sm">
                     <div className="flex justify-between"><dt>{NOMBRE} × {c.cantidad}</dt><dd>{money(c.producto)}</dd></div>
+                    {incluyeKit(c.cantidad) && <div className="flex justify-between"><dt>Kit de guantes y bolsa</dt><dd>Gratis</dd></div>}
                     <div className="flex justify-between"><dt>Envío</dt><dd>{c.envio === 0 ? 'Gratis' : money(c.envio)}</dd></div>
                     <div className="flex justify-between border-t border-brand-black/10 pt-2 font-heading text-body font-bold"><dt>Total</dt><dd>{money(c.total)}</dd></div>
                   </dl>

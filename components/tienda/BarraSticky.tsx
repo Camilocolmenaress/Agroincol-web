@@ -28,7 +28,7 @@ export default function BarraSticky() {
       <button
         type="button"
         onClick={abrirCarrito}
-        className="flex w-full items-center justify-center rounded-full bg-brand-orange px-5 py-3.5 font-heading text-[1.2rem] font-bold leading-none text-white shadow-brand lg:w-auto lg:px-12"
+        className="flex w-full items-center justify-center rounded-full bg-brand-orange whitespace-nowrap px-4 py-3.5 font-heading text-[1.05rem] font-bold leading-none text-white shadow-brand lg:w-auto lg:px-12"
       >
         Pedir {cantidad} láminas · Paga al recibir · {money(cotizar(cantidad, 'am').total)}
       </button>

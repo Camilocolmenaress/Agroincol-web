@@ -11,7 +11,7 @@ export default function Cabecera() {
   return (
     <>
       <p className="bg-brand-green px-4 py-2 text-center text-[13px] font-semibold leading-snug text-white">
-        Pago contra entrega en Bucaramanga y su área metropolitana · Llega en menos de 48 h
+        Envío gratis desde 12 láminas · Paga al recibir en Bucaramanga y su área
       </p>
       <header className="sticky top-0 z-30 border-b border-brand-green/10 bg-[#FBFBF7]/95 backdrop-blur">
         <div className="container-custom flex h-16 items-center justify-between gap-3">

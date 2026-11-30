@@ -40,5 +40,5 @@ test('la garantía no se parafrasea: el sello dice "Garantía" y el texto exacto
 });
 
 test('la garantía es el texto exacto del brief', () => {
-  assert.equal(GARANTIA, 'Si su paquete llega dañado o la lámina no pega, le reponemos el paquete.');
+  assert.equal(GARANTIA, 'Si no pega o la rata se suelta, le reponemos el paquete.');
 });

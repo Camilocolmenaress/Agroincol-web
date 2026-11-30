@@ -6,17 +6,18 @@ import { videoSlot } from '@/lib/laminas-medios';
 import { CantidadProvider } from '@/components/tienda/Cantidad';
 import Cabecera from '@/components/tienda/Cabecera';
 import Galeria, { type Foto } from '@/components/tienda/Galeria';
-import CajaCompra from '@/components/tienda/CajaCompra';
+import CajaCompra, { Encabezado } from '@/components/tienda/CajaCompra';
+import RepiteOferta from '@/components/tienda/RepiteOferta';
 import Carrito from '@/components/tienda/Carrito';
 import BarraSticky from '@/components/tienda/BarraSticky';
 import ResenasWhatsApp from '@/components/tienda/ResenasWhatsApp';
 import { RastreoVista } from '@/components/tienda/Rastreo';
-import { Acordeon, Cierre, Comparacion, SelloEstudio, CuentaParedes, DespuesDeInstalar, Envio, Pie, Preguntas, ReglaDeOro, SeisPuntos, Testimonios } from '@/components/tienda/Secciones';
+import { Acordeon, Comparacion, CuandoCaiga, CuentaParedes, Pie, Preguntas, ReglaDeOro, SeisPuntos, SelloEstudio, TresPasos } from '@/components/tienda/Secciones';
 
 export const metadata: Metadata = {
   title: `${NOMBRE} | Para restaurantes, fincas y bodegas`,
   description:
-    'Láminas adhesivas plegables para atrapar ratas y ratones, con guía de ubicación y uso. Envío gratis desde 12 láminas en Bucaramanga, Floridablanca, Girón y Piedecuesta.',
+    'Atrápelas por donde sí pasan: pegadas a la pared. Láminas adhesivas que se doblan en L, con guía y kit de retiro. Paga al recibir en Bucaramanga y su área.',
   // Página de pauta: no compite con el sitio orgánico.
   robots: { index: false, follow: false },
   // Imagen para compartir del manual de marca (cuando mandan el enlace por WhatsApp).
@@ -41,27 +42,31 @@ export default function LaminasPage() {
     <CantidadProvider>
       <Cabecera />
       <div>
-        <section id="comprar" className="container-custom scroll-mt-20 pb-12 pt-4 lg:grid lg:grid-cols-2 lg:gap-12 lg:pt-8">
-          <div className="lg:sticky lg:top-24 lg:self-start">
-            <Galeria fotos={FOTOS} />
-            {/* Reseñas arriba del PDF: debajo quedaban tapadas por el botón fijo en celular. */}
-            <ResenasWhatsApp />
+        {/* Celular: encabezado → foto → caja. Escritorio: foto a la izquierda, encabezado y caja a la derecha. */}
+        <section id="comprar" className="container-custom scroll-mt-20 pb-12 pt-4 lg:grid lg:grid-cols-2 lg:gap-x-12 lg:pt-8">
+          <div className="lg:col-start-2 lg:row-start-1">
+            <Encabezado />
+          </div>
+          <div className="mt-4 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:mt-0 lg:sticky lg:top-24 lg:self-start">
+            <Galeria fotos={FOTOS} corta />
             {/* Como "View Nutrition Label" de Grüns: el documento del producto, a un toque, bajo las fotos. */}
             <a
               href={GUIA_PDF}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-3 flex w-full items-center justify-center gap-2 rounded-full border-[1.5px] border-brand-black/80 bg-white px-5 py-3 font-heading text-body font-bold text-brand-black"
+              className="mt-3 hidden w-full items-center justify-center gap-2 rounded-full border-[1.5px] border-brand-black/80 bg-white px-5 py-3 font-heading text-body font-bold text-brand-black lg:flex"
             >
               <BookOpen size={18} aria-hidden /> Ver la guía de ubicación y uso (PDF)
             </a>
-            <SelloEstudio />
+            <div className="hidden lg:block">
+              <SelloEstudio />
+            </div>
           </div>
-          <div className="mt-6 lg:mt-0">
+          <div className="mt-5 lg:col-start-2 lg:row-start-2 lg:mt-6">
             <CajaCompra videoA={videoSlot('video-a')}>
               <Acordeon titulo="Qué trae la caja">
                 Láminas plegables, como un libro: dos mitades con pegante y un borde verde para agarrarla. El pegante viene cubierto con un papel
-                protector. Vienen 2 láminas por caja, en la caja original del fabricante. Con su pedido le enviamos la guía de ubicación y uso.
+                protector. Vienen 2 láminas por caja, en la caja original del fabricante. Con su pedido le enviamos la guía de ubicación y uso. Con 12 láminas o más va también el kit de guantes y bolsa.
               </Acordeon>
               <Acordeon titulo="Seis cuidados que no se negocian">
                 <ul className="grid grid-cols-2 gap-3">
@@ -99,15 +104,31 @@ export default function LaminasPage() {
           </div>
         </section>
 
+        {/* Bloque 2: cómo se usa. */}
+        <TresPasos />
         <ReglaDeOro />
         <CuentaParedes />
+        {/* Bloque 3: prueba y objeciones. */}
+        <section className="container-custom max-w-3xl py-10">
+          <ResenasWhatsApp />
+          <a
+            href={GUIA_PDF}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-4 flex w-full items-center justify-center gap-2 rounded-full border-[1.5px] border-brand-black/80 bg-white px-5 py-3 font-heading text-body font-bold text-brand-black lg:hidden"
+          >
+            <BookOpen size={18} aria-hidden /> Ver la guía de ubicación y uso (PDF)
+          </a>
+          <div className="lg:hidden">
+            <SelloEstudio />
+          </div>
+        </section>
         <SeisPuntos />
-        <Envio />
-        <Testimonios />
-        <DespuesDeInstalar videoB={videoSlot('video-b')} />
+        <CuandoCaiga />
         <Comparacion />
+        {/* Bloque 4: preguntas. Bloque 5: repite la primera pantalla. */}
         <Preguntas />
-        <Cierre />
+        <RepiteOferta />
       </div>
       <Pie conBarra />
       <Carrito />

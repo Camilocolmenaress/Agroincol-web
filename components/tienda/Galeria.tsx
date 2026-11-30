@@ -22,7 +22,8 @@ const LLAMADOS = [
   { Icono: BookOpen, texto: 'Guía de ubicación incluida' },
 ];
 
-export default function Galeria({ fotos }: { fotos: Foto[] }) {
+/** corta: en celular la foto va 4:3 y sin miniaturas, para que el botón suba en la primera pantalla. */
+export default function Galeria({ fotos, corta = false }: { fotos: Foto[]; corta?: boolean }) {
   const { pista, activo, irA } = useCarrusel(fotos.length);
   return (
     // Escritorio: miniaturas en columna a la izquierda de la foto, como Grüns.
@@ -35,7 +36,7 @@ export default function Galeria({ fotos }: { fotos: Foto[] }) {
         style={{ scrollbarWidth: 'none' }}
       >
         {fotos.map((f, i) => (
-          <div key={f.src} className="relative aspect-square w-full flex-none snap-start" aria-roledescription="diapositiva" aria-label={`${i + 1} de ${fotos.length}`}>
+          <div key={f.src} className={`relative w-full flex-none snap-start ${corta ? 'aspect-[4/3] lg:aspect-square' : 'aspect-square'}`} aria-roledescription="diapositiva" aria-label={`${i + 1} de ${fotos.length}`}>
             <Image
               src={f.src}
               alt={f.alt}
@@ -45,7 +46,7 @@ export default function Galeria({ fotos }: { fotos: Foto[] }) {
               className={f.diagrama ? 'object-contain p-3' : 'object-cover'}
             />
             {i === 0 && (
-              <ul className="absolute left-3 top-3 w-[46%] space-y-1.5 rounded-xl bg-white/90 p-2.5 shadow-soft backdrop-blur-sm sm:w-[40%]">
+              <ul className={`absolute left-3 top-3 w-[46%] ${corta ? 'hidden lg:block' : ''} space-y-1.5 rounded-xl bg-white/90 p-2.5 shadow-soft backdrop-blur-sm sm:w-[40%]`}>
                 {LLAMADOS.map(({ Icono, texto }) => (
                   <li key={texto} className="flex items-center gap-2 text-[12px] font-semibold leading-tight text-brand-green">
                     <Icono size={16} className="flex-none text-brand-orange" aria-hidden />
@@ -58,7 +59,7 @@ export default function Galeria({ fotos }: { fotos: Foto[] }) {
         ))}
       </div>
 
-      <div className="mt-2.5 flex gap-2 overflow-x-auto pb-1 lg:mt-0 lg:flex-none lg:flex-col lg:overflow-visible lg:pb-0 [&::-webkit-scrollbar]:hidden" style={{ scrollbarWidth: 'none' }} role="tablist" aria-label="Ir a la foto">
+      <div className={`mt-2.5 gap-2 overflow-x-auto ${corta ? 'hidden lg:flex' : 'flex'} pb-1 lg:mt-0 lg:flex-none lg:flex-col lg:overflow-visible lg:pb-0 [&::-webkit-scrollbar]:hidden`} style={{ scrollbarWidth: 'none' }} role="tablist" aria-label="Ir a la foto">
         {fotos.map((f, i) => (
           <button
             key={f.src}

@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { BookOpen, Lock, Receipt, ShieldCheck, X } from 'lucide-react';
-import { DESDE_ENVIO_GRATIS, ENVIO_FUERA, NOMBRE, cotizar, faltanParaEnvioGratis, money, urlCheckout } from '@/lib/laminas';
+import { DESDE_ENVIO_GRATIS, ENVIO_FUERA, NOMBRE, cotizar, faltanParaEnvioGratis, money, urlCheckout, incluyeKit } from '@/lib/laminas';
 import { useCantidad } from './Cantidad';
 import Stepper from './Stepper';
 import Empujon from './Empujon';
@@ -114,7 +114,7 @@ export default function Carrito() {
 
           <p className="mt-4 flex items-center gap-2 rounded-xl border border-brand-green/20 px-3.5 py-2.5 text-body-sm text-brand-black/80">
             <BookOpen size={18} className="flex-none text-brand-green" aria-hidden />
-            Incluye la guía de ubicación y uso
+            {incluyeKit(cantidad) ? 'Incluye la guía de ubicación y uso, y el kit de guantes y bolsa' : 'Incluye la guía de ubicación y uso'}
           </p>
         </div>
 

@@ -7,7 +7,7 @@
 // fumigación, inspección, promesas de capturas o resultados. lib/laminas-contenido.test.ts lo vigila.
 
 import { BUSINESS } from './constants';
-import { DESDE_ENVIO_GRATIS, ENTREGA_AM, ENVIO_AM, ENVIO_FUERA, GARANTIA, MINIMO, RECLAMO, money } from './laminas';
+import { DESDE_ENVIO_GRATIS, ENTREGA_AM, ENVIO_AM, ENVIO_FUERA, GARANTIA, KIT_DESDE, MINIMO, RECLAMO, money } from './laminas';
 
 export interface Pregunta {
   pregunta: string;
@@ -63,16 +63,39 @@ export const NO_ATRAPO: { pregunta: string; accion: string; porque: string }[] =
   { pregunta: '¿Tiene polvo o humedad?', accion: 'SÍ → Cámbiela.', porque: 'El polvo le quita el pegue.' },
 ];
 
+/** Pasos cortos del bloque 2 (copy aprobado 29-nov-2026). */
+export const TRES_PASOS: string[] = [
+  'Busque las señales: excremento, mordidas o rastros.',
+  'Póngala contra la pared, en el camino que ya usan.',
+  'Déjela quieta y revísela cada día.',
+];
+
+/** Texto aprobado por Camilo (29-nov-2026). */
+export const CUANDO_CAIGA = 'Póngase los guantes del kit. Doble la lámina sobre sí misma, métala en la bolsa y ciérrela.';
+
+/** Orden aprobado el 29-nov-2026: primero las dudas que frenan la compra. */
 export const PREGUNTAS: Pregunta[] = [
   {
-    pregunta: '¿Cuántas láminas necesito?',
-    respuesta:
-      'Cuente paredes, no metros cuadrados: 1 lámina cada 3 metros de pared, más 1 por puerta. Una cocina de 4 × 5 m con una bodega de 3 × 3 m y dos puertas necesita 12.',
+    pregunta: '¿Las puedo poner donde hay niños o mascotas?',
+    respuesta: 'Póngalas donde niños y mascotas no lleguen: el pegante también atrapa pelo y plumas. Úselas solo adentro, lejos de la comida y del agua.',
   },
   {
-    pregunta: '¿Dónde las pongo?',
+    pregunta: '¿Dónde las pongo y cuántas necesito?',
     respuesta:
-      'Siempre con un lado contra la pared, en el camino que ellos ya usan: detrás de la nevera, al lado de la estufa, debajo del lavaplatos, en las esquinas de la bodega, en la base de estanterías y estibas, y junto a las puertas. Donde vea excremento, mordidas o rastros, ponga dos láminas juntas.',
+      'Siempre con un lado contra la pared, en el camino que ellos ya usan: detrás de la nevera, al lado de la estufa, debajo del lavaplatos, en las esquinas de la bodega, en la base de estanterías y estibas, y junto a las puertas. Donde vea excremento, mordidas o rastros, ponga dos láminas juntas. Para saber cuántas, cuente paredes: 1 lámina cada 3 metros de pared, más 1 por puerta. Una cocina de 4 × 5 m con una bodega de 3 × 3 m y dos puertas necesita 12.',
+  },
+  {
+    pregunta: '¿Qué hago cuando caiga una?',
+    respuesta: `${CUANDO_CAIGA} Bótela con la basura. Nunca la queme ni la deje en la calle, y nunca reutilice una lámina usada.`,
+  },
+  {
+    pregunta: '¿En cuánto tiempo cae algo?',
+    respuesta:
+      'No hay un tiempo fijo. Las ratas desconfían de las cosas nuevas: pueden pasar días o semanas antes de que se acerquen. Déjela quieta y revísela cada día. Si la mueve, la desconfianza empieza de cero.',
+  },
+  {
+    pregunta: '¿Es seguro pedir por aquí?',
+    respuesta: `Somos AGROINCOL, en la ${BUSINESS.address.full}. Trabajamos desde ${BUSINESS.founded}. En el área metropolitana paga en efectivo al recibir.`,
   },
   {
     pregunta: '¿En cuánto tiempo llega?',
@@ -87,24 +110,18 @@ export const PREGUNTAS: Pregunta[] = [
     respuesta:
       'En línea con tarjeta o PSE, por transferencia a Bancolombia, Nequi o Bre-B, o en efectivo al recibir. El pago contra entrega es solo para el área metropolitana.',
   },
+  { pregunta: '¿Qué pasa si no pega o la rata se suelta?', respuesta: `${GARANTIA} ${RECLAMO}` },
+  {
+    pregunta: '¿Cuándo la cambio?',
+    respuesta: 'Cámbiela cuando atrapó algo, cuando tiene polvo o suciedad, o si se mojó.',
+  },
+  {
+    pregunta: '¿Cómo vienen empacadas?',
+    respuesta: `En la caja original del fabricante, con 2 láminas por caja. Cada lámina es plegable, como un libro: dos mitades con pegante y un borde verde. El pegante viene cubierto con un papel protector. Con ${KIT_DESDE} láminas o más va el kit de guantes y bolsa.`,
+  },
   {
     pregunta: '¿Me dan factura?',
     respuesta: 'Sí, factura electrónica. Al hacer el pedido escoja NIT y escriba el de su negocio.',
-  },
-  { pregunta: '¿Qué pasa si llega dañado o la lámina no pega?', respuesta: `${GARANTIA} ${RECLAMO}` },
-  {
-    pregunta: '¿Cómo vienen empacadas?',
-    respuesta:
-      'En la caja original del fabricante, con 2 láminas por caja. Cada lámina es plegable, como un libro: dos mitades con pegante y un borde verde. El pegante viene cubierto con un papel protector.',
-  },
-  {
-    pregunta: '¿Las puedo poner donde hay niños o mascotas?',
-    respuesta: 'Póngalas donde niños y mascotas no lleguen: el pegante también atrapa pelo y plumas. Úselas solo adentro, lejos de la comida y del agua.',
-  },
-  {
-    pregunta: '¿Cuándo la cambio y cómo la boto?',
-    respuesta:
-      'Cámbiela cuando atrapó algo, cuando tiene polvo o suciedad, o si se mojó. Para botarla: con guantes, ciérrela como un libro con el pegante adentro, métala en una bolsa, amárrela y bótela con la basura. Nunca la queme ni la deje en la calle, y nunca reutilice una lámina usada.',
   },
 ];
 
@@ -136,9 +153,9 @@ export const COMPARACION: { fila: string; laminas: boolean | null; veneno: boole
 ];
 
 export const FUENTES_COMPARACION = [
-  { n: 1, texto: 'University of California, Pest Notes: House Mouse', url: 'https://ipm.ucanr.edu/legacy_assets/pdf/pestnotes/pnhousemouse.pdf' },
-  { n: 2, texto: 'University of Kentucky, ENTFACT-617', url: 'https://entomology.mgcafe.uky.edu/ef617' },
-  { n: 3, texto: 'NC State Extension', url: 'https://content.ces.ncsu.edu/surveillance-and-management-of-common-structure-invading-mice' },
+  { n: 1, texto: 'University of California, Pest Notes: House Mouse' },
+  { n: 2, texto: 'University of Kentucky, ENTFACT-617' },
+  { n: 3, texto: 'NC State Extension' },
 ];
 
 export const WHATSAPP_TEXTO = 'Hola, tengo una pregunta sobre las Láminas de Captura';

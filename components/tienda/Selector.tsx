@@ -1,7 +1,7 @@
 'use client';
 
 import { Check, Tag } from 'lucide-react';
-import { ENVIO_AM, ETIQUETA_PAQUETE, GARANTIA, MINIMO, PAQUETES, RECOMENDADO, ahorroPorLamina, cotizar, money } from '@/lib/laminas';
+import { ENVIO_AM, ETIQUETA_PAQUETE, GARANTIA, KIT, MINIMO, PAQUETES, RECOMENDADO, ahorroPorLamina, cotizar, incluyeKit, money } from '@/lib/laminas';
 import { useCantidad } from './Cantidad';
 import Stepper from './Stepper';
 
@@ -14,8 +14,8 @@ function envioTexto(cantidad: number): string {
   return cotizar(cantidad, 'am').envio === 0 ? 'Envío gratis en el área metropolitana' : `Envío ${money(ENVIO_AM)} en el área metropolitana`;
 }
 
-function Incluye() {
-  const items = ['Guía de ubicación y uso incluida', GARANTIA];
+function Incluye({ cantidad }: { cantidad: number }) {
+  const items = ['Guía de ubicación y uso incluida', ...(incluyeKit(cantidad) ? [KIT] : []), GARANTIA];
   return (
     <ul className="mt-3 space-y-1.5 border-t border-brand-green/15 pt-3">
       {items.map((t) => (
@@ -84,6 +84,7 @@ export default function Selector() {
                     </p>
                   )}
                   <p className="mt-1 text-[12px] leading-snug text-brand-black/70">{envioTexto(n)}</p>
+                  {incluyeKit(n) && !activo && <p className="mt-0.5 text-[12px] font-semibold leading-snug text-brand-green">+ Kit de guantes y bolsa gratis</p>}
                 </div>
                 <div className="flex-none text-right">
                   <p className="font-heading text-[1.6rem] font-bold leading-none text-brand-black">
@@ -93,7 +94,7 @@ export default function Selector() {
                   <p className="mt-1 text-[13px] text-brand-black/70">Total {money(c.producto)}</p>
                 </div>
               </div>
-              {activo && <Incluye />}
+              {activo && <Incluye cantidad={n} />}
             </div>
           );
         })}

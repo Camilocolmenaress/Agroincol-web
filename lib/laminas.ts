@@ -38,8 +38,18 @@ export const ENVIO_FUERA = 25_000;
 
 export const MUNICIPIOS_AM = ['Bucaramanga', 'Floridablanca', 'Girón', 'Piedecuesta'] as const;
 
-/** Texto exacto de Camilo. No ampliarlo. */
-export const GARANTIA = 'Si su paquete llega dañado o la lámina no pega, le reponemos el paquete.';
+/** Texto exacto aprobado por Camilo (29-nov-2026, garantía ampliada). No ampliarlo. */
+export const GARANTIA = 'Si no pega o la rata se suelta, le reponemos el paquete.';
+
+/**
+ * Kit de retiro (oferta del 29-nov-2026): guantes y bolsa, gratis con los
+ * paquetes de 12 y 24. Operación lo empaca según la cantidad del pedido.
+ */
+export const KIT_DESDE = 12;
+export const KIT = 'Kit para retirarla sin tocarla: guantes y bolsa';
+export function incluyeKit(cantidad: number): boolean {
+  return cantidad >= KIT_DESDE;
+}
 export const RECLAMO =
   'Escríbanos por WhatsApp con su número de pedido y una foto de la caja y la lámina, y le respondemos el mismo día.';
 /** Dato de Camilo (9-nov-2026). Solo para el área metropolitana: fuera no hay dato. */
