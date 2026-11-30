@@ -140,22 +140,16 @@ export const ESTUDIO = {
 };
 
 /**
- * Tabla "Nosotros vs. ellos" de Grüns, con lo que dicen las guías de
- * extensión de universidades de EE. UU. Solo filas con fuente y nada sobre
- * toxicidad (ver la lista PROHIBIDO arriba).
+ * Tabla "Nosotros vs. ellos" de Grüns. Cada fila es cierta por cómo funciona
+ * cada método; sin atribuirla a terceros (corrección del 29-nov-2026: las
+ * guías universitarias citadas antes hablaban de ratones, no de ratas).
+ * Nada sobre toxicidad (ver la lista PROHIBIDO arriba).
  * true = sí, false = no, null = no aplica.
  */
-export const COMPARACION: { fila: string; laminas: boolean | null; veneno: boolean | null; golpe: boolean | null; fuente: number }[] = [
-  { fila: 'Usted ve si atrapó algo', laminas: true, veneno: false, golpe: true, fuente: 1 },
-  { fila: 'Sin olor de animales muertos escondidos', laminas: true, veneno: false, golpe: true, fuente: 1 },
-  { fila: 'Indicada donde el veneno es un problema', laminas: true, veneno: false, golpe: true, fuente: 2 },
-  { fila: 'Sin riesgo de golpearse los dedos al ponerla', laminas: true, veneno: null, golpe: false, fuente: 3 },
-];
-
-export const FUENTES_COMPARACION = [
-  { n: 1, texto: 'University of California, Pest Notes: House Mouse' },
-  { n: 2, texto: 'University of Kentucky, ENTFACT-617' },
-  { n: 3, texto: 'NC State Extension' },
+export const COMPARACION: { fila: string; laminas: boolean | null; veneno: boolean | null; golpe: boolean | null }[] = [
+  { fila: 'Usted ve si atrapó algo', laminas: true, veneno: false, golpe: true },
+  { fila: 'Sin olor de animales muertos escondidos', laminas: true, veneno: false, golpe: true },
+  { fila: 'Sin riesgo de golpearse los dedos al ponerla', laminas: true, veneno: null, golpe: false },
 ];
 
 export const WHATSAPP_TEXTO = 'Hola, tengo una pregunta sobre las Láminas de Captura';

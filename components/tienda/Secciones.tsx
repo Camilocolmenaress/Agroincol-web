@@ -2,7 +2,7 @@ import Image from 'next/image';
 import { Check, Eye, GraduationCap, Hand, Minus, RotateCcw, ShieldCheck, X } from 'lucide-react';
 import { BUSINESS } from '@/lib/constants';
 import { ENTREGA_AM, ENVIO_FUERA, ETIQUETA_PAQUETE, GARANTIA, MUNICIPIOS_AM, PAQUETES, RECLAMO, money } from '@/lib/laminas';
-import { COMPARACION, CUANDO_CAIGA, ESTUDIO, FUENTES_COMPARACION, NO_ATRAPO, PREGUNTAS, PRIMEROS_DIAS, PUNTOS, TESTIMONIOS, TRES_PASOS, whatsappLaminas } from '@/lib/laminas-contenido';
+import { COMPARACION, CUANDO_CAIGA, ESTUDIO, NO_ATRAPO, PREGUNTAS, PRIMEROS_DIAS, PUNTOS, TESTIMONIOS, TRES_PASOS, whatsappLaminas } from '@/lib/laminas-contenido';
 import ElegirPaquete from './ElegirPaquete';
 import { Logo, fondoPatron } from './Marca';
 import Video, { type VideoSlot } from './Video';
@@ -323,7 +323,7 @@ export function DespuesDeInstalar({ videoB }: { videoB?: VideoSlot }) {
   );
 }
 
-/** "Nosotros vs. ellos" de Grüns, con las guías de universidades como fuente de cada fila. */
+/** "Nosotros vs. ellos" de Grüns: cada fila es cierta por cómo funciona cada método. */
 export function Comparacion() {
   const celda = (v: boolean | null, destacada = false) =>
     v === null ? (
@@ -339,7 +339,6 @@ export function Comparacion() {
         <div className="text-center">
           <p className={kicker}>Compare</p>
           <h2 className={`${h2} text-brand-green`}>Láminas, veneno o trampa de golpe</h2>
-          <p className="mx-auto mt-3 max-w-xl text-body-lg leading-snug text-brand-black/75">Lo que dicen las guías de control de roedores de tres universidades.</p>
         </div>
         <table className="mt-7 w-full table-fixed border-separate border-spacing-0 text-center text-body-sm">
           <thead>
@@ -357,7 +356,6 @@ export function Comparacion() {
               <tr key={f.fila}>
                 <th scope="row" className="border-t border-brand-black/10 py-3.5 pr-2 text-left font-semibold leading-snug text-brand-black">
                   {f.fila}
-                  <sup className="ml-0.5 font-normal text-brand-black/70">{f.fuente}</sup>
                 </th>
                 <td className={`bg-brand-green py-3.5 ${i === COMPARACION.length - 1 ? 'rounded-b-xl' : ''}`}>{celda(f.laminas, true)}</td>
                 <td className="border-t border-brand-black/10 py-3.5">{celda(f.veneno)}</td>
@@ -370,13 +368,6 @@ export function Comparacion() {
           <strong className="text-brand-green">Lo que debe saber:</strong> con polvo o humedad la lámina pierde pegue (cámbiela) y no va donde lleguen niños o
           mascotas.
         </p>
-        <ol className="mt-4 space-y-1 text-[12px] text-brand-black/70">
-          {FUENTES_COMPARACION.map((f) => (
-            <li key={f.n}>
-              {f.n}. {f.texto}
-            </li>
-          ))}
-        </ol>
       </div>
     </section>
   );
