@@ -15,7 +15,7 @@
  * Este módulo no importa nada del navegador ni del servidor: lo usan los dos.
  */
 
-export type Cuenta = 'servicios' | 'ecogel' | 'restaurantes';
+export type Cuenta = 'servicios' | 'ecogel' | 'restaurantes' | 'cucarachas';
 
 /** Solo el segmento exacto: '/ecogelito' no es EcoGel. */
 function bajo(pathname: string, raiz: string): boolean {
@@ -31,6 +31,9 @@ export function cuentaPorRuta(pathname: string): Cuenta {
   // /tienda es la tienda que reemplazó a EcoGel (9-nov-2026): mismo pixel TIENDA AGROINCOL.
   if (bajo(pathname, '/ecogel') || bajo(pathname, '/tienda')) return 'ecogel';
   if (bajo(pathname, '/lp/restaurantes')) return 'restaurantes';
+  // Cucarachas hogar (17-dic-2026): dataset propio en el portafolio VACA, donde
+  // está el presupuesto. No comparte historial con el pixel de servicios.
+  if (bajo(pathname, '/lp/cucarachas')) return 'cucarachas';
   return 'servicios';
 }
 
@@ -55,6 +58,7 @@ export function cuentaPorUrl(url: string | undefined): Cuenta {
 export function pixelIdDe(cuenta: Cuenta): string {
   if (cuenta === 'ecogel') return process.env.NEXT_PUBLIC_META_PIXEL_ID_ECOGEL ?? '';
   if (cuenta === 'restaurantes') return process.env.NEXT_PUBLIC_META_PIXEL_ID_RESTAURANTES ?? '';
+  if (cuenta === 'cucarachas') return process.env.NEXT_PUBLIC_META_PIXEL_ID_CUCARACHAS ?? '';
   return process.env.NEXT_PUBLIC_META_PIXEL_ID ?? '';
 }
 

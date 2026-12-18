@@ -4,6 +4,7 @@ import { userDataParaMeta } from '@/lib/meta/hash';
 import { resolverFbc } from '@/lib/meta/fbc';
 import { FBP_DURACION_S, resolverFbp } from '@/lib/meta/fbp';
 import { capiConfigurada, enviarEventoAMeta } from '@/lib/meta/capi';
+import { cuentaPorUrl } from '@/lib/meta/cuentas';
 
 const HOJA_URL = process.env.HOJA_LEADS_URL ?? '';
 const HOJA_SECRETO = process.env.HOJA_LEADS_SECRETO ?? '';
@@ -185,7 +186,9 @@ export async function POST(request: NextRequest) {
       console.error('[hoja] no se pudo guardar el lead:', error instanceof Error ? error.message : error);
     });
 
-    if (esLandingDePauta && capiConfigurada()) {
+    // La cuenta (pixel y token) sale de la página que mandó el formulario.
+    const cuenta = cuentaPorUrl(url);
+    if (esLandingDePauta && capiConfigurada(cuenta)) {
       try {
 
         const userData = await userDataParaMeta(
@@ -205,7 +208,7 @@ export async function POST(request: NextRequest) {
           event_id: idDelEvento,
           action_source: 'website',
           event_source_url: url,
-          ...(categoria === 'chinches' || categoria === 'comejen'
+          ...(categoria === 'chinches' || categoria === 'comejen' || categoria === 'cucarachas'
             ? { custom_data: { content_category: categoria } }
             : {}),
           user_data: {
@@ -215,7 +218,7 @@ export async function POST(request: NextRequest) {
             fbp,
             fbc,
           },
-        });
+        }, cuenta);
 
         if (!envio.ok) {
           console.error('[meta] Lead no enviado:', envio.motivo, envio.detalle ?? '');

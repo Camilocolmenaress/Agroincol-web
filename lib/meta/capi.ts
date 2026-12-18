@@ -39,6 +39,13 @@ function credenciales(cuenta: Cuenta) {
       codigoPrueba: process.env.META_TEST_EVENT_CODE_RESTAURANTES ?? '',
     };
   }
+  if (cuenta === 'cucarachas') {
+    return {
+      pixelId: pixelIdDe(cuenta),
+      token: process.env.META_CAPI_TOKEN_CUCARACHAS ?? '',
+      codigoPrueba: process.env.META_TEST_EVENT_CODE_CUCARACHAS ?? '',
+    };
+  }
   return {
     pixelId: pixelIdDe(cuenta),
     /** Solo en el servidor. NUNCA con prefijo NEXT_PUBLIC_. */

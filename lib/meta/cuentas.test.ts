@@ -82,3 +82,19 @@ test('?test=1 marca una prueba en el dominio real: no cuenta como producción', 
   assert.equal(urlEsDeProduccion('https://agroincol.com/ecogel/pedido?test=0'), true);
   assert.equal(urlEsDeProduccion('https://agroincol.com/ecogel/pedido?contest=1'), true);
 });
+
+test('/lp/cucarachas va a su propia cuenta y lee su propio pixel', () => {
+  assert.equal(cuentaPorRuta('/lp/cucarachas'), 'cucarachas');
+  assert.equal(cuentaPorRuta('/lp/cucarachasx'), 'servicios');
+  assert.equal(cuentaPorRuta('/lp/chinches'), 'servicios');
+  assert.equal(cuentaPorUrl('https://agroincol.com/lp/cucarachas?utm_source=fb'), 'cucarachas');
+  const previo = process.env.NEXT_PUBLIC_META_PIXEL_ID_CUCARACHAS;
+  delete process.env.NEXT_PUBLIC_META_PIXEL_ID_CUCARACHAS;
+  try {
+    assert.equal(pixelIdDe('cucarachas'), '');
+    process.env.NEXT_PUBLIC_META_PIXEL_ID_CUCARACHAS = '444';
+    assert.equal(pixelIdDe('cucarachas'), '444');
+  } finally {
+    if (previo === undefined) delete process.env.NEXT_PUBLIC_META_PIXEL_ID_CUCARACHAS; else process.env.NEXT_PUBLIC_META_PIXEL_ID_CUCARACHAS = previo;
+  }
+});

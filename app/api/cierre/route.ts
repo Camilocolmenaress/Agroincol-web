@@ -18,6 +18,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { VALOR_MAXIMO } from '@/lib/meta/eventos';
 import { capiConfigurada, enviarEventoAMeta } from '@/lib/meta/capi';
 import { construirEventoCierre, secretoValido } from '@/lib/meta/cierre';
+import { cuentaPorUrl } from '@/lib/meta/cuentas';
 
 const SECRETO = process.env.HOJA_LEADS_SECRETO ?? '';
 
@@ -29,7 +30,7 @@ function texto(valor: unknown, max: number): string | undefined {
 }
 
 export async function POST(req: NextRequest) {
-  if (!SECRETO || !capiConfigurada()) {
+  if (!SECRETO) {
     return NextResponse.json({ ok: false, motivo: 'sin-configurar' }, { status: 503 });
   }
 
@@ -75,7 +76,12 @@ export async function POST(req: NextRequest) {
     url: texto(crudo.url, 500),
   });
 
-  const resultado = await enviarEventoAMeta(evento);
+  // El Purchase va al pixel de la página donde nació el lead (ver cuentas.ts).
+  const cuenta = cuentaPorUrl(texto(crudo.url, 500));
+  if (!capiConfigurada(cuenta)) {
+    return NextResponse.json({ ok: false, motivo: 'sin-configurar' }, { status: 503 });
+  }
+  const resultado = await enviarEventoAMeta(evento, cuenta);
   if (!resultado.ok) {
     console.error('[cierre] Meta no recibió el Purchase:', resultado.motivo, resultado.detalle ?? '');
     return NextResponse.json({ ok: false, motivo: resultado.motivo }, { status: 502 });
