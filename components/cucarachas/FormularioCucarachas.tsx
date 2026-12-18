@@ -40,8 +40,6 @@ const ATRAS: Partial<Record<Paso, Paso>> = {
   cuando: 'municipio',
   presupuesto: 'cuando',
   datos: 'presupuesto',
-  fuera: 'municipio',
-  tarde: 'cuando',
   kit: 'presupuesto',
 };
 
@@ -346,23 +344,20 @@ export default function FormularioCucarachas() {
                 {(paso === 'fuera' || paso === 'tarde') && (
                   <>
                     <h2 data-entra className="mb-2.5 mt-1 text-[21px] font-bold leading-tight md:text-[24px]" style={titulo}>
-                      {paso === 'fuera' ? 'Por ahora no llegamos hasta allá' : 'Esta atención es para quien lo necesita ya'}
+                      Gracias por escribirnos
                     </h2>
                     <p data-entra className="text-[15px] leading-[1.55] md:text-[16px]">
                       {paso === 'fuera'
-                        ? 'Atendemos Bucaramanga, Floridablanca, Girón y Piedecuesta. Gracias por tenernos en cuenta.'
-                        : 'Cuando llegue el momento, aquí estaremos. Gracias por tenernos en cuenta.'}
+                        ? 'Por ahora atendemos Bucaramanga, Floridablanca, Girón y Piedecuesta. Esperamos llegar pronto a su municipio.'
+                        : 'Por ahora atendemos casos urgentes. Cuando lo necesite, aquí estaremos.'}
                     </p>
-                    <button data-entra type="button" {...presion()} onClick={() => ir(ATRAS[paso] ?? 'municipio')} className="mt-4 min-h-[48px] rounded-xl border-2 border-[#164A38] px-4 text-[15px] font-semibold text-[#164A38]">
-                      Cambiar mi respuesta
-                    </button>
                   </>
                 )}
 
                 {paso === 'kit' && (
                   <>
-                    <h2 data-entra className="mb-1 mt-1 text-[21px] font-bold leading-tight md:text-[24px]" style={titulo}>Para ese presupuesto, hágalo usted</h2>
-                    <p data-entra className="mb-3 text-[14px] leading-[1.45] text-[#3E5A4D] md:text-[15px]">El mismo gel del servicio, con video guía.</p>
+                    <h2 data-entra className="mb-1 mt-1 text-[21px] font-bold leading-tight md:text-[24px]" style={titulo}>Empiece hoy desde su casa</h2>
+                    <p data-entra className="mb-3 text-[14px] leading-[1.45] text-[#3E5A4D] md:text-[15px]">El mismo gel profesional del servicio, listo para aplicar. Incluye video guía.</p>
                     <div className="flex flex-col gap-2">
                       <div data-entra className="flex items-center justify-between gap-2.5 rounded-[13px] border-2 border-[#C9D9CD] px-3.5 py-3">
                         <div><div className="text-[16px] font-bold">Kit cocina</div><div className="mt-0.5 text-[12px] text-[#3E5A4D]">1 EcoGel + 2 trampas. Domicilio aparte.</div></div>
