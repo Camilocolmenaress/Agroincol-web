@@ -24,6 +24,7 @@ import { rastrear, soloPixel } from '@/lib/meta/pixel';
 import { nuevoEventId } from '@/lib/meta/eventos';
 import { idDeVisitante } from '@/lib/meta/visitante';
 import { urlParaMedir } from '@/lib/meta/modo-prueba';
+import { capturarEvento } from '@/lib/analitica/posthog';
 
 if (typeof window !== 'undefined') gsap.registerPlugin(ScrollTrigger);
 const useIsoLayout = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
@@ -42,6 +43,14 @@ const ATRAS: Partial<Record<Paso, Paso>> = {
   datos: 'presupuesto',
   kit: 'presupuesto',
 };
+
+/**
+ * PostHog (no Meta): cada respuesta y cada pantalla final, para ver en qué
+ * pregunta se va la gente y qué elige. Sin datos personales.
+ */
+function responder(pregunta: 'municipio' | 'cuando' | 'presupuesto', respuesta: string) {
+  capturarEvento('cucarachas_respuesta', { pregunta, respuesta });
+}
 
 function sinMovimiento(): boolean {
   return typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -159,6 +168,9 @@ export default function FormularioCucarachas() {
   // El kit también cuenta como lead (sin datos personales: va por /api/meta).
   useEffect(() => {
     if (paso === 'kit') rastrear('Lead', { categoria: 'cucarachas-kit' });
+    if (paso === 'listo' || paso === 'kit' || paso === 'fuera' || paso === 'tarde') {
+      capturarEvento('cucarachas_pantalla_final', { pantalla: paso });
+    }
   }, [paso]);
 
   const digitos = wa.replace(/\D/g, '');
@@ -167,6 +179,11 @@ export default function FormularioCucarachas() {
   function enviar() {
     if (!valido) {
       setIntento(true);
+      capturarEvento('cucarachas_datos_incompletos', {
+        nombre: nombre.trim().length > 1,
+        whatsapp: /^3\d{9}$/.test(digitos),
+        autoriza: acepta,
+      });
       if (!sinMovimiento() && contenido.current) gsap.fromTo(contenido.current, { x: -8 }, { x: 0, duration: 0.5, ease: 'elastic.out(1, 0.3)' });
       return;
     }
@@ -265,9 +282,9 @@ export default function FormularioCucarachas() {
                     <h2 data-entra className="mb-3 mt-4 text-[21px] font-bold leading-tight md:mb-4 md:mt-[22px] md:text-[24px]" style={titulo}>¿En qué municipio está la vivienda?</h2>
                     <div className="flex flex-col gap-2 md:gap-2.5">
                       {MUNICIPIOS.map((m) => (
-                        <Opcion key={m} texto={m} onElegir={(el) => { setMunicipio(m); ir('cuando', el); }} />
+                        <Opcion key={m} texto={m} onElegir={(el) => { responder('municipio', m); setMunicipio(m); ir('cuando', el); }} />
                       ))}
-                      <Opcion texto="Otro municipio" onElegir={(el) => ir('fuera', el)} />
+                      <Opcion texto="Otro municipio" onElegir={(el) => { responder('municipio', 'Otro municipio'); ir('fuera', el); }} />
                     </div>
                   </>
                 )}
@@ -276,9 +293,9 @@ export default function FormularioCucarachas() {
                   <>
                     <h2 data-entra className="mb-3 mt-4 text-[21px] font-bold leading-tight md:mb-4 md:mt-[22px] md:text-[24px]" style={titulo}>¿Para cuándo necesita el servicio?</h2>
                     <div className="flex flex-col gap-2 md:gap-2.5">
-                      <Opcion texto="Lo antes posible" onElegir={(el) => ir('presupuesto', el)} />
-                      <Opcion texto="El próximo mes" onElegir={(el) => ir('tarde', el)} />
-                      <Opcion texto="En 3 a 6 meses" onElegir={(el) => ir('tarde', el)} />
+                      <Opcion texto="Lo antes posible" onElegir={(el) => { responder('cuando', 'Lo antes posible'); ir('presupuesto', el); }} />
+                      <Opcion texto="El próximo mes" onElegir={(el) => { responder('cuando', 'El próximo mes'); ir('tarde', el); }} />
+                      <Opcion texto="En 3 a 6 meses" onElegir={(el) => { responder('cuando', 'En 3 a 6 meses'); ir('tarde', el); }} />
                     </div>
                   </>
                 )}
@@ -288,9 +305,9 @@ export default function FormularioCucarachas() {
                     <h2 data-entra className="mb-1 mt-4 text-[21px] font-bold leading-tight md:mt-[22px] md:text-[24px]" style={titulo}>¿Cuánto tiene pensado invertir?</h2>
                     <p data-entra className="mb-3 text-[14px] leading-[1.45] text-[#3E5A4D] md:mb-4 md:text-[15px]">Así le mostramos la opción que le sirve.</p>
                     <div className="flex flex-col gap-2 md:gap-2.5">
-                      <Opcion texto="Menos de $200.000" onElegir={(el) => ir('kit', el)} />
-                      <Opcion texto="$200.000 a $450.000" onElegir={(el) => { setPresupuesto('$200.000 a $450.000'); ir('datos', el); }} />
-                      <Opcion texto="Más de $450.000" onElegir={(el) => { setPresupuesto('Más de $450.000'); ir('datos', el); }} />
+                      <Opcion texto="Menos de $200.000" onElegir={(el) => { responder('presupuesto', 'Menos de $200.000'); ir('kit', el); }} />
+                      <Opcion texto="$200.000 a $450.000" onElegir={(el) => { responder('presupuesto', '$200.000 a $450.000'); setPresupuesto('$200.000 a $450.000'); ir('datos', el); }} />
+                      <Opcion texto="Más de $450.000" onElegir={(el) => { responder('presupuesto', 'Más de $450.000'); setPresupuesto('Más de $450.000'); ir('datos', el); }} />
                     </div>
                   </>
                 )}
@@ -334,7 +351,7 @@ export default function FormularioCucarachas() {
                     <div data-entra className="mt-3.5 rounded-[14px] bg-[#E1EBE3] p-3.5 text-left text-[14px] leading-[1.5]">
                       <strong>Tenga a mano:</strong> 2 o 3 fotos de donde las ve.
                     </div>
-                    <a data-entra {...presion()} href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(textoListo)}`} className="mt-3.5 flex min-h-[56px] items-center justify-center rounded-[14px] text-[17px] font-bold text-white no-underline shadow-[0_10px_28px_-8px_rgba(245,104,46,0.55)]" style={{ ...titulo, background: NARANJA }}>
+                    <a data-entra {...presion()} onClick={() => capturarEvento('cucarachas_whatsapp', { pantalla: 'listo' })} href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(textoListo)}`} className="mt-3.5 flex min-h-[56px] items-center justify-center rounded-[14px] text-[17px] font-bold text-white no-underline shadow-[0_10px_28px_-8px_rgba(245,104,46,0.55)]" style={{ ...titulo, background: NARANJA }}>
                       Escribir por WhatsApp
                     </a>
                     <p data-entra className="mt-3.5 text-[16px] font-bold" style={{ ...titulo, color: NARANJA }}>Llegó AGROINCOL. Nos vamos.</p>
@@ -369,7 +386,7 @@ export default function FormularioCucarachas() {
                       </div>
                     </div>
                     <p data-entra className="mt-2.5 text-[12px] leading-[1.45] text-[#3E5A4D]">Si en 15 días no le resolvió, su valor se descuenta del servicio.</p>
-                    <a data-entra {...presion()} href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(textoKit)}`} className="mt-3 flex min-h-[54px] items-center justify-center rounded-[14px] text-[16px] font-bold text-white no-underline" style={{ ...titulo, background: NARANJA }}>
+                    <a data-entra {...presion()} onClick={() => capturarEvento('cucarachas_whatsapp', { pantalla: 'kit' })} href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(textoKit)}`} className="mt-3 flex min-h-[54px] items-center justify-center rounded-[14px] text-[16px] font-bold text-white no-underline" style={{ ...titulo, background: NARANJA }}>
                       Pedir mi kit por WhatsApp
                     </a>
                   </>
