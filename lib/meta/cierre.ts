@@ -56,7 +56,10 @@ export async function construirEventoCierre(
   );
 
   const categoria =
-    fila.categoria === 'chinches' || fila.categoria === 'comejen' || fila.categoria === 'cucarachas'
+    fila.categoria === 'chinches' ||
+    fila.categoria === 'comejen' ||
+    fila.categoria === 'cucarachas' ||
+    fila.categoria === 'cucarachas-kit'
       ? fila.categoria
       : undefined;
 

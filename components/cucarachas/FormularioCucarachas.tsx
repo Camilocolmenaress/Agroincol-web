@@ -103,6 +103,7 @@ export default function FormularioCucarachas() {
   const [acepta, setAcepta] = useState(false);
   const [intento, setIntento] = useState(false);
   const [codigo, setCodigo] = useState('');
+  const [codigoKit, setCodigoKit] = useState('');
   const [website, setWebsite] = useState(''); // trampa para bots
 
   const raiz = useRef<HTMLDivElement>(null);
@@ -167,7 +168,10 @@ export default function FormularioCucarachas() {
 
   // El kit también cuenta como lead (sin datos personales: va por /api/meta).
   useEffect(() => {
-    if (paso === 'kit') rastrear('Lead', { categoria: 'cucarachas-kit' });
+    if (paso === 'kit') {
+      rastrear('Lead', { categoria: 'cucarachas-kit' });
+      setCodigoKit((actual) => actual || nuevoEventId().replace(/-/g, '').slice(0, 6).toUpperCase());
+    }
     if (paso === 'listo' || paso === 'kit' || paso === 'fuera' || paso === 'tarde') {
       capturarEvento('cucarachas_pantalla_final', { pantalla: paso });
     }
@@ -219,7 +223,27 @@ export default function FormularioCucarachas() {
   const n = NUMERO_PASO[paso];
   const primerNombre = nombre.trim().split(' ')[0] || 'gracias';
   const textoListo = `Hola AGROINCOL, soy ${nombre.trim()}. Quiero mi diagnóstico sin costo para cucarachas en ${municipio}. Código ${codigo}`;
-  const textoKit = 'Hola AGROINCOL, quiero pedir un kit para cucarachas.';
+  const textoKit = `Hola AGROINCOL, quiero pedir un kit para cucarachas. Código ${codigoKit}`;
+
+  /** Crea la fila del kit en la hoja para poder marcar la compra después (ver /api/kit). */
+  function pedirKit() {
+    capturarEvento('cucarachas_whatsapp', { pantalla: 'kit' });
+    if (!codigoKit) return;
+    void fetch('/api/kit', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        codigo: codigoKit,
+        municipio,
+        eventId: nuevoEventId(),
+        externalId: idDeVisitante(),
+        sourceUrl: urlParaMedir(),
+      }),
+      keepalive: true,
+    }).catch(() => {
+      // La persona igual abre WhatsApp con su código; Paula puede seguir el pedido.
+    });
+  }
 
   return (
     <div ref={raiz} className="bg-white text-[#143C2C]" style={{ fontFamily: 'var(--font-cuca-texto), system-ui, sans-serif' }}>
@@ -386,7 +410,7 @@ export default function FormularioCucarachas() {
                       </div>
                     </div>
                     <p data-entra className="mt-2.5 text-[12px] leading-[1.45] text-[#3E5A4D]">Si en 15 días no le resolvió, su valor se descuenta del servicio.</p>
-                    <a data-entra {...presion()} onClick={() => capturarEvento('cucarachas_whatsapp', { pantalla: 'kit' })} href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(textoKit)}`} className="mt-3 flex min-h-[54px] items-center justify-center rounded-[14px] text-[16px] font-bold text-white no-underline" style={{ ...titulo, background: NARANJA }}>
+                    <a data-entra {...presion()} onClick={pedirKit} href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(textoKit)}`} className="mt-3 flex min-h-[54px] items-center justify-center rounded-[14px] text-[16px] font-bold text-white no-underline" style={{ ...titulo, background: NARANJA }}>
                       Pedir mi kit por WhatsApp
                     </a>
                   </>
